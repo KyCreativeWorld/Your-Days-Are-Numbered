@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Days Are Numbered</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Main menu -->
+    <section id="menu-screen" class="screen">
+      <h1>Your Days<br>Are Numbered</h1>
+      <p class="tagline">Fight off the cute monsters with your number skills!</p>
+
+      <h2>Choose a level</h2>
+      <div id="levels" class="levels" role="radiogroup" aria-label="Levels"></div>
+
+      <button id="start-btn" class="start-btn" type="button">Start!</button>
+      <div class="menu-footer">
+        <button id="edit-levels-btn" class="btn" type="button">Edit levels</button>
+      </div>
+    </section>
+
+    <!-- Game -->
+    <section id="game-screen" class="screen" hidden>
+      <div class="hud">
+        <button id="quit-btn" class="btn" type="button">&lt; Quit</button>
+        <span id="game-level-name" class="hud-name"></span>
+        <span id="remaining" class="hud-remaining"></span>
+        <span id="hearts" class="hearts" role="img"></span>
+      </div>
+
+      <div id="game-area" class="game-area">
+        <div id="monsters"></div>
+        <div id="player" class="player"></div>
+
+        <div id="end-overlay" class="overlay" hidden>
+          <h2 id="end-message"></h2>
+          <p id="end-sub"></p>
+          <div class="overlay-buttons">
+            <button id="retry-btn" class="btn" type="button">Play again</button>
+            <button id="menu-btn" class="btn" type="button">Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="answer-form" class="answer-form" autocomplete="off">
+        <label for="answer" class="answer-hint">Type a number, then press Enter</label>
+        <div class="answer-row">
+          <input id="answer" class="answer" type="text" inputmode="numeric" maxlength="4">
+          <button class="btn" type="submit">Go</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Level list -->
+    <section id="editor-screen" class="screen" hidden>
+      <h2 class="screen-title">Edit levels</h2>
+      <ol id="level-list" class="level-list"></ol>
+      <div class="toolbar">
+        <button id="add-level" class="btn" type="button">+ Add level</button>
+        <button id="import-levels" class="btn" type="button">Import</button>
+        <button id="export-levels" class="btn" type="button">Export</button>
+      </div>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <div class="menu-footer">
+        <button id="editor-back" class="btn" type="button">&lt; Back</button>
+      </div>
+    </section>
+
+    <!-- Edit one level -->
+    <section id="edit-screen" class="screen" hidden>
+      <h2 id="edit-title" class="screen-title">Edit level</h2>
+      <form id="level-form" class="level-form" novalidate></form>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="toolbar">
+        <button id="save-level" class="btn" type="button">Save</button>
+        <button id="cancel-edit" class="btn" type="button">Cancel</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/rules.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
