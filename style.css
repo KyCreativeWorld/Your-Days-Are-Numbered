@@ -335,3 +335,8 @@ input:focus-visible { outline: var(--px) dashed var(--accent); outline-offset: 6
 .rule-range input { width: 5.5em; }
 
 .form-error { color: #ff8fa3; font-size: 0.65rem; min-height: 1em; }
+
+.sync-status { font-size: 0.55rem; margin: 0 0 1.25rem; color: var(--muted); min-height: 1em; }
+.sync-status[data-kind="error"] { color: #ff8fa3; }
+.sync-status[data-kind="busy"] { color: var(--accent); }
+.sync-status[data-kind="ok"] { color: var(--good); }

@@ -222,4 +222,5 @@ function initEditor({ show, onLevelsChanged }) {
   });
 
   renderList();
+  return { renderList };
 }

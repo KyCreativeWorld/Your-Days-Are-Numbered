@@ -1,5 +1,10 @@
 // Wires the screens together: main menu, game, and level editor.
 
+const syncStatusEl = document.getElementById("sync-status");
+LevelStore.onStatus = (text, kind) => {
+  syncStatusEl.textContent = text;
+  syncStatusEl.dataset.kind = kind;
+};
 LevelStore.init();
 
 const screens = {
@@ -117,6 +122,18 @@ document.getElementById("menu-btn").addEventListener("click", () => show("menu")
 
 document.getElementById("edit-levels-btn").addEventListener("click", () => show("editor"));
 document.getElementById("editor-back").addEventListener("click", () => show("menu"));
-initEditor({ show, onLevelsChanged: renderMenu });
+const { renderList: renderEditorList } = initEditor({ show, onLevelsChanged: renderMenu });
 
 renderMenu();
+
+// Pull levels from the Google Sheet (if configured) and refresh the screens.
+async function syncFromSheet() {
+  startBtn.disabled = true; // don't start a level that is about to be replaced
+  await LevelStore.loadFromSheet();
+  renderMenu();
+  renderEditorList();
+}
+const reloadBtn = document.getElementById("reload-sheet");
+reloadBtn.hidden = !Sheet.canRead();
+reloadBtn.addEventListener("click", syncFromSheet);
+if (Sheet.canRead()) syncFromSheet();
